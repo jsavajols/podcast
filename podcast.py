@@ -55,6 +55,7 @@ def sauvegarder_session(
     sujet: str,
     duree_minutes: int,
     voix: str,
+    moteur: str,
     contexte: str,
     temps_ecoule: float,
 ) -> None:
@@ -214,7 +215,7 @@ def boucle_podcast(
         print(f"\nAnimateur : {introduction}\n")
         tts_moteurs.parler(introduction, moteur, INSTRUCTIONS_ALEX)
         historique.append({"role": "assistant", "content": introduction})
-        sauvegarder_session(historique, sujet, duree_minutes, voix, contexte, time.time() - debut)
+        sauvegarder_session(historique, sujet, duree_minutes, voix, moteur, contexte, time.time() - debut)
     # En reprise, on entre directement dans la boucle sans intervention initiale
 
     # ── Boucle principale ──────────────────────────────────────────────────────
@@ -264,7 +265,7 @@ def boucle_podcast(
         historique.append({"role": "assistant", "content": reaction})
 
         # Sauvegarde après chaque échange complet
-        sauvegarder_session(historique, sujet, duree_minutes, voix, contexte, time.time() - debut)
+        sauvegarder_session(historique, sujet, duree_minutes, voix, moteur, contexte, time.time() - debut)
 
     # Fin normale : on supprime le fichier de session
     if CHEMIN_SESSION.exists():
