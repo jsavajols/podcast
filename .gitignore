@@ -1,0 +1,18 @@
+# Secrets et configuration locale
+.env
+
+# Compteur de quota Google TTS (données locales)
+.tts_quota_google.json
+
+# Session podcast interrompue
+session_en_cours.json
+
+# Transcriptions générées
+podcast_*.json
+podcast_*.txt
+
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
