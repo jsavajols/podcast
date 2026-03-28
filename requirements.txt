@@ -1,0 +1,28 @@
+# Dépendances du Podcast IA
+#
+# Sur NixOS : entrer dans le shell avec `nix-shell` (shell.nix gère tout)
+# Le venv est créé automatiquement et pip install est lancé au premier nix-shell
+
+# Client API compatible OpenAI (pour OpenRouter)
+openai>=1.0.0
+
+# Synthèse vocale Microsoft Edge TTS (qualité neurale, voix françaises naturelles)
+edge-tts>=6.1.9
+
+# Reconnaissance vocale (microphone -> texte)
+SpeechRecognition>=3.10.0
+pyaudio>=0.2.13
+
+# Lecture audio des fichiers MP3 générés par Edge TTS
+pygame>=2.5.0
+
+# Chargement du fichier .env
+python-dotenv>=1.0.0
+
+# Extraction de texte pour lecteur.py
+pymupdf>=1.24.0          # lecture PDF (import fitz)
+requests>=2.31.0         # téléchargement de pages web
+beautifulsoup4>=4.12.0   # parsing HTML pour les URLs
+
+# Moteurs TTS alternatifs (lecteur.py --moteur openai|elevenlabs)
+elevenlabs>=2.0.0        # ElevenLabs TTS (--moteur elevenlabs)
